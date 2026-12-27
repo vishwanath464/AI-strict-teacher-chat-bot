@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strict Teacher Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <div class="brand-copy">
+        <h1>Strict Teacher</h1>
+        <p><span class="status-dot"></span> Ready to help you learn</p>
+      </div>
+      <button class="clear-button" id="clear-chat" type="button">Clear chat</button>
+    </header>
+
+    <section class="conversation" id="conversation" aria-live="polite" aria-label="Chat messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon" aria-hidden="true">✦</div>
+        <h2>What are we learning today?</h2>
+        <p>Ask a question. I’ll help you work through it.</p>
+      </div>
+    </section>
+
+    <form class="composer" id="chat-form">
+      <label class="sr-only" for="message-input">Your message</label>
+      <textarea id="message-input" rows="1" placeholder="Ask your teacher..." maxlength="4000" required></textarea>
+      <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+      </button>
+      <div class="composer-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</div>
+    </form>
+    <p class="footnote">Responses can make mistakes. Keep asking questions.</p>
+  </main>
+</body>
+</html>
